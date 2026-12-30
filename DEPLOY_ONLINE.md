@@ -1,60 +1,24 @@
-# 🚀 Deploy Online — Get a Shareable Link (Free, ~10 mins)
+# Deployment
 
-## What you need
-- Free GitHub account → https://github.com
-- Free Streamlit Cloud account → https://share.streamlit.io
+The app runs on Streamlit Community Cloud from the `main` branch of this repository, with `app.py` as the main file. Merging to `main` updates the live app within a few minutes.
 
----
+## Release
 
-## STEP 1 — Create a GitHub account
-Go to https://github.com → Sign up (any email)
+1. Open a pull request into `main` and run `python -m pytest`.
+2. Merge it.
+3. Open the live app, choose **Try it with sample data** and check each page.
 
----
+If the app does not update, open share.streamlit.io, select the app and choose **Reboot**. Use Python 3.12 or later.
 
-## STEP 2 — Create a new repository
-1. Click **+** (top right) → **New repository**
-2. Name it: `whatsapp-roi-dashboard`
-3. Set to **Public** → click **Create repository**
+## Roll back
 
----
+Revert the merge commit on GitHub (open the merged pull request and choose **Revert**), then merge the revert. The last version before the redesign is commit `ac2b65e`.
 
-## STEP 3 — Upload your 2 files
-1. In your new repo click **"uploading an existing file"**
-2. Drag and drop: `app.py` and `requirements.txt`
-3. Click **Commit changes**
+## Secrets
 
----
+In Streamlit Cloud, open the app, then **Settings > Secrets**, and use the names in `.streamlit/secrets.toml.example`.
 
-## STEP 4 — Deploy on Streamlit Cloud
-1. Go to https://share.streamlit.io → sign in with GitHub
-2. Click **New app**
-3. Select repo: `whatsapp-roi-dashboard`
-4. Main file: `app.py`
-5. Click **Deploy!**
+- `EMAIL_SENDER` and `EMAIL_PASSWORD` turn on sending. For Gmail, use an app password. Existing values keep working.
+- `APP_ACCESS_CODE` asks for a code before the app opens. Set it, because anyone with the link can otherwise use the app and send email from the connected account.
 
-Wait ~2 mins → you get a live link like:
-```
-https://yourname-whatsapp-roi-dashboard.streamlit.app
-```
-Share this link with your team. No install needed for them.
-
----
-
-## STEP 5 — Add email secrets (one time)
-In Streamlit Cloud → your app → **Settings → Secrets**, paste:
-```toml
-EMAIL_SENDER   = "asifpowerking786@gmail.com"
-EMAIL_PASSWORD = "your-16-char-app-password"
-```
-Click **Save** → app restarts automatically.
-
-> ⚠️ Your Gmail is used to SEND emails, but recipients will see
-> "WhatsApp ROI Dashboard <noreply@classplus.co>" as the sender name.
-> To truly send from noreply@classplus.co, your IT team needs to
-> configure that domain's SMTP credentials instead.
-
----
-
-## STEP 6 — Done!
-Share the `.streamlit.app` link with teammates.
-No login, no install — just open and use. ✅
+Emails always show the real sender. To send from a classplus.co address, ask IT for that domain's SMTP details.
