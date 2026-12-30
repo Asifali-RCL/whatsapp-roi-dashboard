@@ -229,6 +229,12 @@ def email_page() -> None:
                    "EMAIL_PASSWORD to the app secrets. You can still preview the email and download it." + config_error,
                    icon=":material/mail_lock:")
 
+    protected = bool(state.secret("APP_ACCESS_CODE"))
+    if settings and not protected:  # otherwise anyone with the link could send from the connected account
+        st.warning("Sending is off because the app has no access code. An admin needs to add APP_ACCESS_CODE to the "
+                   "app secrets. You can still preview the email and download it.", icon=":material/lock_open:")
+        settings = None
+
     left, right = st.columns([2, 3])
     with left, st.container(key="card_compose"):
         card_title("Compose")
