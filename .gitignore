@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+
+# Secrets and student data must never be committed
+.streamlit/secrets.toml
+*.csv
+*.xlsx
+*.xls
+*.eml

@@ -1,0 +1,29 @@
+[theme]
+base = "light"
+primaryColor = "#1F5EFF"
+backgroundColor = "#F6F8FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E293B"
+linkColor = "#1F5EFF"
+borderColor = "#D9E0EA"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+dataframeHeaderBackgroundColor = "#F1F5FB"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5FB"
+
+[server]
+maxUploadSize = 50
+
+[client]
+# Never show tracebacks to users: they could contain values from uploaded files.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
