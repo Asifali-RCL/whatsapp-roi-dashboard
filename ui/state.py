@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+from collections.abc import Mapping
 
 import streamlit as st
 
@@ -133,11 +134,18 @@ def campaign() -> dict:
 
 
 def secret(name: str) -> str:
+    """Read a secret, forgiving a different case or a line placed under a [section]."""
+    def wanted(key: object) -> bool:
+        return str(key).strip().upper() == name
+
     try:
-        value = st.secrets.get(name)
+        top = dict(st.secrets)
     except Exception:  # no secrets file configured
-        value = None
-    return str(value or os.environ.get(name, "")).strip()
+        top = {}
+    found = [v for k, v in top.items() if wanted(k) and not isinstance(v, Mapping)]
+    found += [v for section in top.values() if isinstance(section, Mapping) for k, v in section.items()
+              if wanted(k) and not isinstance(v, Mapping)]
+    return next((text for v in [*found, os.environ.get(name, "")] if (text := str(v).strip())), "")
 
 
 def missing_columns(kind: str) -> list[str]:

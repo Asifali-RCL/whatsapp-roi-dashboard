@@ -89,3 +89,23 @@ def test_missing_column_is_flagged_on_the_upload_card():
     at = AppTest.from_function(script).run()
     messages = " ".join(e.value for e in at.error)
     assert not at.exception and "No mobile number column" in messages and "not supported" in messages
+
+
+@pytest.mark.parametrize("secrets", [
+    {"APP_ACCESS_CODE": "abc"}, {"app_access_code": "abc"}, {"email": {"APP_ACCESS_CODE": "abc"}}, {"APP_ACCESS_CODE": 12345}])
+def test_access_code_is_found_wherever_it_was_pasted(secrets):
+    at = AppTest.from_file(APP, default_timeout=60)
+    for k, v in secrets.items():
+        at.secrets[k] = v
+    at.run()
+    assert not at.exception and not any("sample" in b.label for b in at.button)
+
+
+@pytest.mark.parametrize("code", ["", "abc"])
+def test_email_sending_needs_an_access_code(monkeypatch, code):
+    for k, v in {"EMAIL_SENDER": "a@example.com", "EMAIL_PASSWORD": "x", "APP_ACCESS_CODE": code}.items():
+        monkeypatch.setenv(k, v)
+    at = page("email_page")
+    at.session_state["t_sample"] = True
+    at.run()
+    assert not at.exception and any("no access code" in w.value for w in at.warning) == (not code)

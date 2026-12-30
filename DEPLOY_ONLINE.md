@@ -19,6 +19,6 @@ Revert the merge commit on GitHub (open the merged pull request and choose **Rev
 In Streamlit Cloud, open the app, then **Settings > Secrets**, and use the names in `.streamlit/secrets.toml.example`.
 
 - `EMAIL_SENDER` and `EMAIL_PASSWORD` turn on sending. For Gmail, use an app password. Existing values keep working.
-- `APP_ACCESS_CODE` asks for a code before the app opens. Set it, because anyone with the link can otherwise use the app and send email from the connected account.
+- `APP_ACCESS_CODE` asks for a code before the app opens. Email sending stays off until it is set, because anyone with the link could otherwise send from the connected account.
 
 Emails always show the real sender. To send from a classplus.co address, ask IT for that domain's SMTP details.
